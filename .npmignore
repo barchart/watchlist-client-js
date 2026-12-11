@@ -2,7 +2,7 @@
 .awspublish-docs.barchart.com
 .DS_Store
 .gitignore
-.jshintrc
+eslint.config.js
 buildspec.yml
 gulpfile.js
 npm-debug.log
