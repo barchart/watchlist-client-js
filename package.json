@@ -17,8 +17,8 @@
   ],
   "scripts": {
     "build": "webpack --config ./example/browser/webpack.config.js",
-    "dev": "webpack-dev-server --hot --open --config ./example/browser/webpack.config.js",
-    "lint": "eslint --fix --config=.eslintrc './**/*.js'"
+    "dev": "webpack serve --config ./example/browser/webpack.config.js",
+    "lint": "eslint ."
   },
   "repository": {
     "type": "git",
