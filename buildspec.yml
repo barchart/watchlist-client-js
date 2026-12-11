@@ -3,13 +3,13 @@ version: 0.2
 phases:
   install:
     runtime-versions:
-      nodejs: latest
+      nodejs: 24.x
 
   pre_build:
     commands:
-      - npm install
+      - yarn install
 
   build:
     commands:
-      - ./node_modules/.bin/gulp lint
-      - ./node_modules/.bin/gulp test
+      - yarn lint
+      - yarn test
