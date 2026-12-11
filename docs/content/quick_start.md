@@ -5,10 +5,10 @@ As a consumer of the Barchart Watchlist Service, you have two options:
 1. Connect and communicate with the backend _by embedding this SDK into your software_, or
 2. Connect and communicate with the backend _by direct interaction with the REST API_.
 
-**If you choose to use the SDK**, you can install it from NPM (Node Package Manager), as follows:
+**If you use the SDK in Node.js**, use Node.js 24 or later. Install the SDK with Yarn.
 
 ```shell
-npm install @barchart/watchlist-client-js -S
+yarn add @barchart/watchlist-client-js
 ```
 
 **If you'd prefer to use the REST API directly**, please finish reviewing this page, then refer to the [API Reference](/content/api_reference) section.
@@ -53,16 +53,13 @@ Regardless of environment, the token payload must include two claims:
 Before you can do anything meaningful with the SDK, you must obtain an instance of the [```WatchlistGateway```](/content/sdk/lib-gateway?id=watchlistgateway) class. Use one of the static factory functions and provide a strategy for generating JSON Web Tokens, as follows:
 
 ```js
-const WatchlistGateway = require('@barchart/watchlist-client-js/lib/gateway/WatchlistGateway'),
-	JwtProvider = require('@barchart/watchlist-client-js/lib/security/JwtProvider');
+import WatchlistGateway from '@barchart/watchlist-client-js/lib/gateway/WatchlistGateway';
+import JwtProvider from '@barchart/watchlist-client-js/lib/security/JwtProvider';
 
 const myUserId = 'me';
 const myContextId = 'barchart';
 
-WatchlistGateway.forTest(JwtProvider.forTest(myUserId, myContextId))
-	.then((watchlistGateway) => {
-		// ready ...
-	});
+const watchlistGateway = await WatchlistGateway.forTest(JwtProvider.forTest(myUserId, myContextId));
 ```
 
 #### Using the API
@@ -102,10 +99,9 @@ const watchlist = {
 	]
 };
 
-watchlistGateway.createWatchlist(watchlist)
-	.then((created) => {
-		console.log(`Watchlist created with identifier [ ${created.id} ]`);
-	});
+const created = await watchlistGateway.createWatchlist(watchlist);
+
+console.log(`Watchlist created with identifier [ ${created.id} ]`);
 ```
 
 #### Using the API
@@ -151,10 +147,9 @@ You can retrieve all watchlists (for the current user), as follows:
 #### Using the SDK
 
 ```js
-watchlistGateway.readWatchlists()
-	.then((watchlists) => {
-		console.log(`You have [ ${watchlists.length} ] watchlist(s)`);
-	});
+const watchlists = await watchlistGateway.readWatchlists();
+
+console.log(`You have [ ${watchlists.length} ] watchlist(s)`);
 ```
 
 #### Using the API
@@ -185,10 +180,9 @@ const entry = {
 	symbol: 'CSCO'
 };
 
-watchlistGateway.addSymbol(watchlist.id, entry)
-	.then((updated) => {
-		console.log(`Watchlist [ ${updated.id} ] now as [ ${updated.entries.length} ] entries`);
-	});
+const updated = await watchlistGateway.addSymbol(watchlist.id, entry);
+
+console.log(`Watchlist [ ${updated.id} ] now has [ ${updated.entries.length} ] entries`);
 ```
 
 #### Using the API
@@ -211,10 +205,9 @@ After a ```Watchlist``` has been saved, you can remove symbols.
 ```js
 const symbol = 'CSCO';
 
-watchlistGateway.deleteSymbol(watchlist.id, symbol)
-	.then((updated) => {
-		console.log(`Watchlist [ ${updated.id} ] now as [ ${updated.entries.length} ] entries`);
-	});
+const updated = await watchlistGateway.deleteSymbol(watchlist.id, symbol);
+
+console.log(`Watchlist [ ${updated.id} ] now has [ ${updated.entries.length} ] entries`);
 ```
 
 #### Using the API
@@ -234,10 +227,9 @@ If desired, a watchlist can be _permanently_ deleted.
 #### Using the SDK
 
 ```js
-watchlistGateway.deleteWatchlist(watchlist.id)
-	.then(() => {
-		console.log(`Watchlist [ ${watchlist.id} ] was deleted.`);
-	});
+await watchlistGateway.deleteWatchlist(watchlist.id);
+
+console.log(`Watchlist [ ${watchlist.id} ] was deleted.`);
 ```
 
 #### Using the API
@@ -257,14 +249,21 @@ Two sample applications were built with the SDK. Reviewing them may provide some
 
 A single-page HTML application connects to the _test_ environment. It allows you to invoke watchlist operations (e.g. create a watchlist, add a symbol, etc).
 
-Run the application by opening ```example/browser/index.html``` in a modern web browser.
+From the repository root, install dependencies and start the example.
+
+```shell
+yarn install
+yarn dev
+```
+
+To open `example/browser/index.html` directly, run `yarn build` first.
 
 ### Node.js
 
 A simple Node.js script connects to the _test_ environment, retrieves a list of watchlists, and creates a new watchlist. Run the script from a command prompt, as follows:
 
 ```shell
-npm install
+yarn install
 node ./example/node/example.js {user_id}
 ```
 
