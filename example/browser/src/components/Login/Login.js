@@ -1,8 +1,9 @@
-import WatchlistGateway from './../../../../../lib/gateway/WatchlistGateway';
-import JwtProvider from './../../../../../lib/security/JwtProvider';
+import WatchlistGateway from '../../../../../lib/gateway/WatchlistGateway.js';
+import JwtProvider from '../../../../../lib/security/JwtProvider.js';
 
 export default {
 	name: 'Login',
+
 	beforeMount() {
 		this.contexts = [
 			'BARCHART',
@@ -12,6 +13,7 @@ export default {
 		this.contextType = this.contexts[0];
 		this.userId = '00000000';
 	},
+
 	data: function() {
 		return {
 			contextId: null,
@@ -19,8 +21,9 @@ export default {
 			userId: null
 		};
 	},
+
 	methods: {
-		connect() {
+		async connect() {
 			let contextId;
 
 			if (this.contextType === 'CUSTOM') {
@@ -33,15 +36,14 @@ export default {
 				return;
 			}
 
-			WatchlistGateway.forTest(JwtProvider.forTest(this.userId, contextId))
-				.then((gateway) => {
-					gateway.registerAuthorizationObserver((request, response) => {
-						console.log('Authorization triggered', JSON.stringify({ request, response }, null, 2));
-					});
+			const gateway = await WatchlistGateway.forTest(JwtProvider.forTest(this.userId, contextId));
 
-					this.$store.mutate.setGateway(gateway);
-					this.$store.mutate.setAuthorized(true);
-				});
+			gateway.registerAuthorizationObserver((request, response) => {
+				console.log('Authorization triggered', JSON.stringify({ request, response }, null, 2));
+			});
+
+			this.$store.mutate.setGateway(gateway);
+			this.$store.mutate.setAuthorized(true);
 		}
 	}
 };

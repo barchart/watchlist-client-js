@@ -1,24 +1,22 @@
-'use strict';
+import { VueLoaderPlugin } from 'vue-loader';
 
-const path = require('path');
-
-const { VueLoaderPlugin } = require('vue-loader');
-
-module.exports = {
+export default {
 	mode: 'development',
 	entry: [
 		'./example/browser/src/main.js'
 	],
 	output: {
-		path: path.resolve(__dirname),
+		path: import.meta.dirname,
 		filename: 'bundle.js'
 	},
 	devServer: {
-		contentBase: path.join(__dirname),
-		open: true,
-		watchOptions: {
-			poll: true
-		}
+		static: {
+			directory: import.meta.dirname
+		},
+		open: true
+	},
+	watchOptions: {
+		poll: true
 	},
 	module: {
 		rules: [
@@ -27,18 +25,18 @@ module.exports = {
 				use: 'vue-loader'
 			},
 			{
-				test: /\.js$/,
-				loader: 'babel-loader'
-			},
-			{
 				test: /\.css$/,
 				use: [
-					'style-loader',
-					'css-loader'
+					{ loader: 'style-loader', options: { esModule: true } },
+					{ loader: 'css-loader', options: { esModule: true } }
 				]
 			}
 		]
 	},
+	ignoreWarnings: [{
+		module: /\.vue$/,
+		message: /export 'default' \(imported as 'style\d+'\) was not found/
+	}],
 	plugins: [
 		new VueLoaderPlugin()
 	]

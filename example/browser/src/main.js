@@ -3,7 +3,7 @@ import JsonViewer from 'vue-json-viewer';
 
 import App from './components/App.vue';
 
-import store from './store';
+import store from './store.js';
 
 Vue.use(JsonViewer);
 

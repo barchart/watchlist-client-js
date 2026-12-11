@@ -1,5 +1,5 @@
-const WatchlistGateway = require('./../../lib/gateway/WatchlistGateway'),
-	JwtProvider = require('./../../lib/security/JwtProvider');
+import WatchlistGateway from '../../lib/gateway/WatchlistGateway.js';
+import JwtProvider from '../../lib/security/JwtProvider.js';
 
 console.info(`Example: Node.js example script started.`);
 
@@ -33,46 +33,39 @@ if (typeof(userId) !== 'string' || userId.length === 0) {
 
 console.info(`Example: Initializing WatchlistGateway, connecting to test environment as [ ${userId} ] [ ${contextId} ].`);
 
-WatchlistGateway.forTest(JwtProvider.forTest(userId, contextId))
-	.then((gateway) => {
-		watchlistGateway = gateway;
+async function main() {
+	watchlistGateway = await WatchlistGateway.forTest(JwtProvider.forTest(userId, contextId));
 
-		console.info(`Example: Retrieving watchlist(s) for [ ${userId} ] [ ${contextId} ].`);
+	console.info(`Example: Retrieving watchlist(s) for [ ${userId} ] [ ${contextId} ].`);
 
-		return watchlistGateway.readWatchlists()
-			.then((watchlists) => {
-				console.info(`Example: Retrieved [ ${watchlists.length} ] watchlist(s) for [ ${userId} ] [ ${contextId} ].`);
+	const watchlists = await watchlistGateway.readWatchlists();
 
-				console.debug(JSON.stringify(watchlists, null, 2));
-			});
-	}).then(() => {
-		const watchlist = {
-			name: 'Notable Tech Stocks',
-			entries: [
-				{ 'symbol': 'TSLA' },
-				{ 'symbol': 'AAPL' }
-			]
-		};
+	console.info(`Example: Retrieved [ ${watchlists.length} ] watchlist(s) for [ ${userId} ] [ ${contextId} ].`);
+	console.debug(JSON.stringify(watchlists, null, 2));
 
-		console.info(`Example: Creating new watchlist for [ ${userId} ] [ ${contextId} ].`);
+	const watchlist = {
+		name: 'Notable Tech Stocks',
+		entries: [
+			{ symbol: 'TSLA' },
+			{ symbol: 'AAPL' }
+		]
+	};
 
-		return watchlistGateway.createWatchlist(watchlist)
-			.then((created) => {
-				console.info(`Example: Created watchlist for [ ${userId} ] [ ${contextId} ] with identifier [ ${created.id} ].`);
+	console.info(`Example: Creating new watchlist for [ ${userId} ] [ ${contextId} ].`);
 
-				return created.id;
-			});
-	}).then((id) => {
-		console.info(`Example: Reading single for [ ${userId} ] [ ${contextId} ] with identifier [ ${id} ].`);
+	const created = await watchlistGateway.createWatchlist(watchlist);
 
-		return watchlistGateway.readWatchlist(id)
-			.then((watchlist) => {
-				console.info(`Example: Read single watchlist for [ ${userId} ] [ ${contextId} ] with identifier [ ${id} ].`);
+	console.info(`Example: Created watchlist for [ ${userId} ] [ ${contextId} ] with identifier [ ${created.id} ].`);
+	console.info(`Example: Reading single for [ ${userId} ] [ ${contextId} ] with identifier [ ${created.id} ].`);
 
-				console.debug(JSON.stringify(watchlist, null, 2));
-			});
-	}).then(() => {
-		watchlistGateway.dispose();
+	const found = await watchlistGateway.readWatchlist(created.id);
 
-		console.info(`Example: Node.js example script completed normally.`);
-	});
+	console.info(`Example: Read single watchlist for [ ${userId} ] [ ${contextId} ] with identifier [ ${created.id} ].`);
+	console.debug(JSON.stringify(found, null, 2));
+
+	watchlistGateway.dispose();
+
+	console.info('Example: Node.js example script completed normally.');
+}
+
+main();

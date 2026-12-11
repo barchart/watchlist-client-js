@@ -1,25 +1,30 @@
 import Button from './../Button/Button.vue';
 import SectionLoader from './../SectionLoader/SectionLoader.vue';
 
-import generator from './data/generator';
+import generator from './data/generator.js';
 
 export default {
 	name: 'Section',
+
 	components: {
 		Button,
 		SectionLoader
 	},
+
 	created() {
 		this.inputs.method = this.options[0].key;
 	},
+
 	computed: {
 		loading() {
 			return this.$store.loading;
 		},
+
 		selected() {
 			return this.options.find(o => o.key === this.inputs.method) || null;
 		}
 	},
+
 	data() {
 		return {
 			options: [
@@ -42,30 +47,26 @@ export default {
 		};
 	},
 	methods: {
-		send() {
+		async send() {
 			if (!this.selected) {
 				return;
 			}
 
 			this.$store.mutate.setLoading(true);
 
-			this.selected.method(this.inputs)
-				.then((response) => {
-					this.response = response;
+			try {
+				this.response = await this.selected.method(this.inputs);
+			} catch (error) {
+				if (Array.isArray(error)) {
+					this.response = error;
+				} else {
+					console.error(error);
 
-					this.$store.mutate.setLoading(false);
-				}).catch((err) => {
-
-					if (Array.isArray(err)) {
-						this.response = err;
-					} else {
-						console.error(err);
-
-						this.response = err.message;
-					}
-
-					this.$store.mutate.setLoading(false);
-				});
+					this.response = error.message;
+				}
+			} finally {
+				this.$store.mutate.setLoading(false);
+			}
 		}
 	}
 };
