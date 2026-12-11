@@ -5,7 +5,7 @@ import App from './components/App.vue';
 
 import store from './store.js';
 
-Vue.use(JsonViewer);
+Vue.use(JsonViewer.default);
 
 Vue.prototype.$store = store;
 
