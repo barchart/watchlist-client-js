@@ -17,10 +17,12 @@ process.on('SIGINT', () => {
 
 process.on('unhandledRejection', (error) => {
 	console.error('Unhandled Promise Rejection', error);
+	process.exitCode = 1;
 });
 
 process.on('uncaughtException', (error) => {
 	console.error('Unhandled Error', error);
+	process.exitCode = 1;
 });
 
 const userId = process.argv[2];
@@ -28,7 +30,7 @@ const contextId = 'barchart';
 
 if (typeof(userId) !== 'string' || userId.length === 0) {
 	console.error('A user identifier must be specified. Usage example: "node example.js user-123"');
-	process.exit();
+	process.exit(1);
 }
 
 console.info(`Example: Initializing WatchlistGateway, connecting to test environment as [ ${userId} ] [ ${contextId} ].`);
