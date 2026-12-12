@@ -4,11 +4,14 @@
   "description": "JavaScript SDK for Barchart's Watchlist Service",
   "type": "module",
   "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
     "./*": {
-      "default": "./*.js"
+      "default": "./lib/*.js"
     },
     "./*.js": {
-      "default": "./*.js"
+      "default": "./lib/*.js"
     }
   },
   "engines": {
