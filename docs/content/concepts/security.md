@@ -83,7 +83,7 @@ Token signing should be done such that:
 Here is an example written for Node.js using the [jsonwebtoken](https://github.com/auth0/node-jsonwebtoken#readme) library.
 
 ```js
-const jwt = require('jsonwebtoken');
+import jwt from 'jsonwebtoken';
 
 const claims = {
 	userId: 'me',
