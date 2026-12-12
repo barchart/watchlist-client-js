@@ -16,7 +16,7 @@
 **Kind**: global class  
 **Extends**: <code>Disposable</code>  
 **Access**: public  
-**Import**: @barchart/watchlist-client-js/lib/gateway/WatchlistGateway  
+**Import**: @barchart/watchlist-client-js/gateway/WatchlistGateway  
 **File**: /lib/gateway/WatchlistGateway.js  
 
 * [WatchlistGateway](#WatchlistGateway) ⇐ <code>Disposable</code>

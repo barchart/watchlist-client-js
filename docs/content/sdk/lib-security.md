@@ -13,7 +13,7 @@
 
 **Kind**: global class  
 **Access**: public  
-**Import**: @barchart/watchlist-client-js/lib/security/JwtProvider  
+**Import**: @barchart/watchlist-client-js/security/JwtProvider  
 **File**: /lib/security/JwtProvider.js  
 
 * [JwtProvider](#JwtProvider)

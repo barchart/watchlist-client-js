@@ -53,8 +53,8 @@ Regardless of environment, the token payload must include two claims:
 Before you can do anything meaningful with the SDK, you must obtain an instance of the [```WatchlistGateway```](/content/sdk/lib-gateway?id=watchlistgateway) class. Use one of the static factory functions and provide a strategy for generating JSON Web Tokens, as follows:
 
 ```js
-import WatchlistGateway from '@barchart/watchlist-client-js/lib/gateway/WatchlistGateway';
-import JwtProvider from '@barchart/watchlist-client-js/lib/security/JwtProvider';
+import WatchlistGateway from '@barchart/watchlist-client-js/gateway/WatchlistGateway';
+import JwtProvider from '@barchart/watchlist-client-js/security/JwtProvider';
 
 const myUserId = 'me';
 const myContextId = 'barchart';
