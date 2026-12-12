@@ -180,7 +180,7 @@ const entry = {
 	symbol: 'CSCO'
 };
 
-const updated = await watchlistGateway.addSymbol(watchlist.id, entry);
+const updated = await watchlistGateway.addSymbol(created.id, entry);
 
 console.log(`Watchlist [ ${updated.id} ] now has [ ${updated.entries.length} ] entries`);
 ```
@@ -205,7 +205,7 @@ After a ```Watchlist``` has been saved, you can remove symbols.
 ```js
 const symbol = 'CSCO';
 
-const updated = await watchlistGateway.deleteSymbol(watchlist.id, symbol);
+const updated = await watchlistGateway.deleteSymbol(created.id, symbol);
 
 console.log(`Watchlist [ ${updated.id} ] now has [ ${updated.entries.length} ] entries`);
 ```
@@ -227,9 +227,9 @@ If desired, a watchlist can be _permanently_ deleted.
 #### Using the SDK
 
 ```js
-await watchlistGateway.deleteWatchlist(watchlist.id);
+await watchlistGateway.deleteWatchlist(created.id);
 
-console.log(`Watchlist [ ${watchlist.id} ] was deleted.`);
+console.log(`Watchlist [ ${created.id} ] was deleted.`);
 ```
 
 #### Using the API
