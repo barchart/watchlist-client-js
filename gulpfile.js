@@ -114,7 +114,7 @@ gulp.task('upload-documentation-site-to-S3', () => {
 gulp.task('deploy-documentation', gulp.series('upload-documentation-site-to-S3'));
 
 gulp.task('commit-changes', () => {
-	return gulp.src([ './', './test/', './package.json', './lib/index.js' ])
+	return gulp.src([ './', './package.json', './lib/index.js' ])
 		.pipe(git.add())
 		.pipe(git.commit('Release. Bump version number'));
 });
