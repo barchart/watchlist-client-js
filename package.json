@@ -33,7 +33,8 @@
   "scripts": {
     "build": "webpack --config ./example/browser/webpack.config.js",
     "dev": "webpack serve --config ./example/browser/webpack.config.js",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "release": "gulp release"
   },
   "repository": {
     "type": "git",
