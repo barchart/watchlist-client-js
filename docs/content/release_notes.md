@@ -11,6 +11,7 @@
 * Converted promise chains to `async`/`await`.
 * Raised the minimum supported Node.js version to 24.
 * Migrated the SDK from CommonJS to ES modules (ESM).
+* SDK import paths no longer use the `lib/` prefix.
 * Updated the [`@barchart/common-js`](https://www.npmjs.com/package/@barchart/common-js) package to the latest major version.
 * Updated the [`uuid`](https://github.com/uuidjs/uuid) package to the latest major version.
 * Updated the [`eslint`](https://eslint.org/) package to the latest major version.
