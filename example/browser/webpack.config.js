@@ -1,3 +1,4 @@
+import webpack from 'webpack';
 import { VueLoaderPlugin } from 'vue-loader';
 
 export default {
@@ -33,11 +34,12 @@ export default {
 			}
 		]
 	},
-	ignoreWarnings: [{
-		module: /\.vue$/,
-		message: /export 'default' \(imported as 'style\d+'\) was not found/
-	}],
 	plugins: [
-		new VueLoaderPlugin()
+		new VueLoaderPlugin(),
+		new webpack.DefinePlugin({
+			__VUE_OPTIONS_API__: true,
+			__VUE_PROD_DEVTOOLS__: false,
+			__VUE_PROD_HYDRATION_MISMATCH_DETAILS__: false
+		})
 	]
 };

@@ -1,3 +1,5 @@
+import { shallowReactive } from 'vue';
+
 const mutations = {
 	setAuthorized(authorized) {
 		state.authorized = authorized;
@@ -20,6 +22,6 @@ function getInitialState() {
 	};
 }
 
-const state = Object.assign({ }, getInitialState());
+const state = shallowReactive(getInitialState());
 
 export default state;

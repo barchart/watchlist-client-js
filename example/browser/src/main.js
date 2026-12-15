@@ -1,17 +1,12 @@
-import Vue from 'vue';
-import JsonViewer from 'vue-json-viewer';
+import { createApp } from 'vue';
+import JsonViewer from 'vue3-json-viewer';
+import 'vue3-json-viewer/dist/vue3-json-viewer.css';
 
 import App from './components/App.vue';
-
 import store from './store.js';
 
-Vue.use(JsonViewer.default);
+const app = createApp(App);
 
-Vue.prototype.$store = store;
-
-const vue = new Vue({
-	data: {
-		$$store: Vue.prototype.$store,
-	},
-	render: h => h(App)
-}).$mount('#app');
+app.use(JsonViewer);
+app.config.globalProperties.$store = store;
+app.mount('#app');
