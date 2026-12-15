@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { promisify } from 'node:util';
 
-import AWS from 'aws-sdk';
+import { fromIni } from '@aws-sdk/credential-providers';
 import gulp from 'gulp';
 import awspublish from 'gulp-awspublish';
 import git from 'gulp-git';
@@ -98,13 +98,13 @@ gulp.task('deploy-example', () => {
 		params: {
 			Bucket: 'barchart-examples'
 		},
-		credentials: new AWS.SharedIniFileCredentials({ profile: 'default' })
+		credentials: fromIni({ profile: 'default' })
 	});
 
-	const headers = { 'Cache-Control': 'no-cache' };
+	const headers = { 'Cache-Control': 'no-cache', 'x-amz-acl': 'public-read' };
 	const options = { };
 
-	return gulp.src(['./example/browser/index.html', './example/browser/bundle.js'])
+	return gulp.src(['./example/browser/index.html', './example/browser/bundle.js'], { encoding: false })
 		.pipe(rename((path) => {
 			path.dirname = 'watchlist-client-js';
 		}))
@@ -119,13 +119,13 @@ gulp.task('upload-documentation-site-to-S3', () => {
 		params: {
 			Bucket: 'docs.barchart.com'
 		},
-		credentials: new AWS.SharedIniFileCredentials({profile: 'default'})
+		credentials: fromIni({profile: 'default'})
 	});
 
-	let headers = {'Cache-Control': 'no-cache'};
+	let headers = {'Cache-Control': 'no-cache', 'x-amz-acl': 'public-read'};
 	let options = {};
 
-	return gulp.src(['./docs/**'])
+	return gulp.src(['./docs/**'], { encoding: false })
 		.pipe(rename((filePath) => {
 			filePath.dirname = path.join('watchlist', filePath.dirname);
 		}))
