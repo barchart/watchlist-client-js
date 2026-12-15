@@ -1,5 +1,7 @@
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { promisify } from 'node:util';
 
 import AWS from 'aws-sdk';
 import gulp from 'gulp';
@@ -11,6 +13,9 @@ import prompt from 'gulp-prompt';
 import rename from 'gulp-rename';
 import replace from 'gulp-replace';
 import gulpRunCommand from 'gulp-run-command';
+
+const push = promisify(git.push);
+const tag = promisify(git.tag);
 
 const { default: run } = gulpRunCommand;
 
@@ -25,6 +30,24 @@ function getGitHubLink() {
 
 	return `Project GitHub: ${link}`;
 }
+
+function getReleaseBranchRefspec() {
+	const branch = execFileSync('git', ['branch', '--show-current'], { encoding: 'utf8' }).trim();
+
+	if (!branch) {
+		throw new Error('Release requires a checked-out branch. HEAD is detached.');
+	}
+
+	const ref = `refs/heads/${branch}`;
+
+	return `${ref}:${ref}`;
+}
+
+gulp.task('ensure-release-branch', (cb) => {
+	getReleaseBranchRefspec();
+
+	cb();
+});
 
 gulp.task('ensure-clean-working-directory', (cb) => {
 	gitStatus((err, status) => {
@@ -119,20 +142,16 @@ gulp.task('commit-changes', () => {
 		.pipe(git.commit('Release. Bump version number'));
 });
 
-gulp.task('push-changes', (cb) => {
-	git.push('origin', 'master', cb);
-});
+gulp.task('push-changes', () => push('origin', getReleaseBranchRefspec(), { args: '--no-follow-tags' }));
 
-gulp.task('create-tag', (cb) => {
+gulp.task('create-tag', async () => {
+	const branchRefspec = getReleaseBranchRefspec();
 	const version = getVersionFromPackage();
+	const tagRef = `refs/tags/${version}`;
 
-	git.tag(version, 'Release ' + version, (error) => {
-		if (error) {
-			return cb(error);
-		}
-
-		git.push('origin', 'master', { args: '--tags' }, cb);
-	});
+	await push('origin', branchRefspec, { args: '--no-follow-tags' });
+	await tag(version, 'Release ' + version);
+	await push('origin', `${tagRef}:${tagRef}`, { args: '--no-follow-tags' });
 });
 
 gulp.task('print-github', (cb) => {
@@ -142,13 +161,13 @@ gulp.task('print-github', (cb) => {
 });
 
 gulp.task('release', gulp.series(
+	'ensure-release-branch',
 	'ensure-clean-working-directory',
 	'bump-choice',
 	'bump-version',
 	'embed-version',
 	'build-example-bundle',
 	'commit-changes',
-	'push-changes',
 	'create-tag',
 	'deploy-documentation',
 	'print-github'
