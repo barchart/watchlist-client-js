@@ -30,7 +30,9 @@ export default {
 	}),
 	entry: symbol => ({ symbol: symbol }),
 	preferences: () => ({
-		column: `randomly-generated-column-${Math.random().toString(36).substring(7)}`,
-		desc: Math.random() > 0.5
+		sorting: {
+			column: `randomly-generated-column-${Math.random().toString(36).substring(7)}`,
+			desc: Math.random() > 0.5
+		}
 	})
 };

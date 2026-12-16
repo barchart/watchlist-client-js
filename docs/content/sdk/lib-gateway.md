@@ -165,7 +165,7 @@
 * * *
 
 ### watchlistGateway.editPreferences(id, preferences) :id=watchlistgatewayeditpreferences
-> Saves an existing watchlist - overwriting its <code>preferences</code> property.
+> Updates the supplied preference fields on an existing watchlist.
 
 **Kind**: instance method of [<code>WatchlistGateway</code>](#WatchlistGateway)  
 **Returns**: [<code>Promise.&lt;Schema.Watchlist&gt;</code>](/content/sdk/lib-data?id=schemawatchlist)  
