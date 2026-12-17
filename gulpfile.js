@@ -136,10 +136,9 @@ gulp.task('upload-documentation-site-to-S3', () => {
 
 gulp.task('deploy-documentation', gulp.series('upload-documentation-site-to-S3'));
 
-gulp.task('commit-changes', () => {
-	return gulp.src([ './', './package.json', './lib/index.js' ])
-		.pipe(git.add())
-		.pipe(git.commit('Release. Bump version number'));
+gulp.task('commit-changes', async () => {
+	execFileSync('git', ['add', '--all'], { stdio: 'inherit' });
+	execFileSync('git', ['commit', '-m', 'Release. Bump version number'], { stdio: 'inherit' });
 });
 
 gulp.task('push-changes', () => push('origin', getReleaseBranchRefspec(), { args: '--no-follow-tags' }));
