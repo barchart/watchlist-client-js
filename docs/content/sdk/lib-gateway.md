@@ -105,9 +105,10 @@
 
 ### watchlistGateway.subscribeWatchlists(messageCallback, statusCallback, [echo]) :id=watchlistgatewaysubscribewatchlists
 > Subscribes to changes in the current user's watchlists. Only one subscription
-> is supported. Invoking this function more than once will fail. At present, a
-> subscription requires native WebSocket support (in a browser). This will be
-> enhanced to work in Node.js environments soon.
+> is supported at a time. If the initial connection fails, call this method again.
+> After an established connection disconnects, the SDK retries indefinitely with
+> exponential backoff, up to a one-minute delay between attempts. Subscriptions
+> require WebSocket support in a browser.
 
 **Kind**: instance method of [<code>WatchlistGateway</code>](#WatchlistGateway)  
 **Returns**: <code>Promise</code>  
@@ -408,4 +409,3 @@
 
 
 * * *
-
