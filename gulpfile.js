@@ -8,6 +8,7 @@ import gulp from 'gulp';
 import awspublish from 'gulp-awspublish';
 import git from 'gulp-git';
 import gitStatus from 'git-get-status';
+import merge from 'merge-stream';
 import prompt from 'gulp-prompt';
 import rename from 'gulp-rename';
 import replace from 'gulp-replace';
@@ -78,9 +79,15 @@ gulp.task('bump-version', () => run(`yarn version --${global.bump || 'patch'} --
 gulp.task('embed-version', () => {
 	const version = getVersionFromPackage();
 
-	return gulp.src(['./docs/_coverpage.md'])
+	const meta = gulp.src(['./lib/index.js'])
+		.pipe(replace(/(const version\s*=\s*')([0-9]+\.[0-9]+\.[0-9]+)(')/g, '$1' + version + '$3'))
+		.pipe(gulp.dest('./lib/'));
+
+	const coverpage = gulp.src(['./docs/_coverpage.md'])
 		.pipe(replace(/[0-9]+\.[0-9]+\.[0-9]+/g, version))
 		.pipe(gulp.dest('./docs/'));
+
+	return merge(meta, coverpage);
 });
 
 gulp.task('build-example-bundle', run('yarn build'));
